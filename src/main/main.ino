@@ -1,0 +1,78 @@
+#include <NewPing.h>
+#include <Servo.h>
+
+#define trig 5
+#define echo 6
+#define dist 400
+#define limitDist 4
+
+int currDist = 0;
+int leftDist = 0;
+int rightDist = 0;
+
+NewPing sonar(trig, echo, dist);
+Servo rotatingSensor;
+
+void back();
+void left();
+void right();
+
+void setup() {
+
+  rotatingSensor.attach(3);
+  Serial.begin(9600);
+}
+
+void loop() {
+  
+  delay(50);
+  rotatingSensor.write(45);
+  currDist = sonar.ping_cm();
+  
+  Serial.print("Ping: ");
+  Serial.println(currDist);
+
+  if (currDist <= limitDist){
+
+    back();
+    Serial.println("Back");
+    delay(500);
+    
+    // servo left
+    rotatingSensor.write(90);
+    leftDist = sonar.ping_cm();
+    Serial.println("Left Look");
+    delay(500);
+    // servo right  
+    rightDist = sonar.ping_cm();
+    Serial.println("Right Look");
+    delay(500);
+
+    if (leftDist > rightDist){
+      left();
+      Serial.println("Go Left");
+      delay(3);  
+    } else {
+      
+      right();  
+      Serial.println("Go right");
+      delay(3);
+    }
+
+    
+    
+  }
+  
+}
+
+void back(){
+  return;
+}
+
+void left() {
+  return;
+}
+
+void right() {
+  return;
+}
