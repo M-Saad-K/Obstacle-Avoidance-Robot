@@ -10,6 +10,8 @@ int currDist = 0;
 int leftDist = 0;
 int rightDist = 0;
 
+const int simple_motorPin = 11; 
+
 NewPing sonar(trig, echo, dist);
 Servo rotatingSensor;
 
@@ -20,6 +22,7 @@ void right();
 void setup() {
 
   rotatingSensor.attach(3);
+  pinMode(simple_motorPin, OUTPUT);
   Serial.begin(9600);
 }
 
@@ -28,6 +31,7 @@ void loop() {
   delay(50);
   rotatingSensor.write(45);
   currDist = sonar.ping_cm();
+  analogWrite(simple_motorPin, 128);
   
   Serial.print("Ping: ");
   Serial.println(currDist);
