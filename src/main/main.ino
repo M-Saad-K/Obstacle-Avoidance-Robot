@@ -32,7 +32,7 @@ void loop() {
   Serial.print("Ping: ");
   Serial.println(currDist);
 
-  if (currDist <= limitDist){
+  if (currDist <= limitDist && currDist != 0){
 
     back();
     Serial.println("Back");
@@ -43,7 +43,8 @@ void loop() {
     leftDist = sonar.ping_cm();
     Serial.println("Left Look");
     delay(500);
-    // servo right  
+    // servo right
+    rotatingSensor.write(0);  
     rightDist = sonar.ping_cm();
     Serial.println("Right Look");
     delay(500);
@@ -52,7 +53,7 @@ void loop() {
       left();
       Serial.println("Go Left");
       delay(3);  
-    } else {
+    } else if (leftDist < rightDist){
       
       right();  
       Serial.println("Go right");
